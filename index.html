@@ -402,6 +402,55 @@ h2{font-size:clamp(30px,3.6vw,52px);line-height:1.08;max-width:18em}
 .cta{padding:32px 0}.cta-card{border-radius:22px;padding:26px 22px}.cta-btns .btn{width:100%}
 .foot{padding:36px 0 24px;background:#071428}
 }
+
+/* ===== V17 — acabamento moderno ===== */
+.top .nav{transition:height .35s var(--ease)}.top.on{background:rgba(7,20,42,.96);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}.top.on .nav{height:64px}
+/* hero: aurora, selo, chips */
+.hero-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-aurora i{position:absolute;border-radius:50%;filter:blur(90px);animation:aur 20s ease-in-out infinite alternate}
+.hero-aurora i:nth-child(1){width:540px;height:540px;right:6%;top:-140px;background:#12a56a;opacity:.38}
+.hero-aurora i:nth-child(2){width:480px;height:480px;left:-10%;bottom:-180px;background:#1f4fd8;opacity:.28;animation-duration:26s}
+.hero-aurora i:nth-child(3){width:380px;height:380px;right:34%;bottom:-140px;background:#0ea5a5;opacity:.22;animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes aur{to{transform:translate3d(-70px,50px,0) scale(1.14)}}
+.trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;color:#b9c8dd;font-size:14.5px;font-weight:500}
+.trust li{display:flex;align-items:center;gap:8px}.trust svg{width:18px;height:18px;fill:none;stroke:#3ddc97;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero-art{position:relative}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:rgba(8,24,50,.8);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 50px -16px rgba(0,0,0,.6);color:#fff;animation:chipf 7s ease-in-out infinite alternate}
+.chip .ci{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2bc283,#0f8a52);display:grid;place-items:center;flex:none}
+.chip svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip b{display:block;font:700 14px var(--f1);letter-spacing:-.01em}.chip small{display:block;color:#c3d2e6;font-size:12px;margin-top:1px}
+.chip.c1{left:-5%;top:2%}.chip.c2{right:-2%;bottom:14%;animation-delay:-2.5s}.chip.c3{left:8%;bottom:-4%;animation-delay:-4.5s}
+@keyframes chipf{to{transform:translateY(-12px)}}
+/* faixa rolante */
+.marq{margin-top:28px;padding-top:26px;border-top:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;width:max-content;animation:marq 48s linear infinite}.marq:hover .marq-track{animation-play-state:paused}
+.marq-row{display:flex;gap:12px;padding-right:12px}
+.marq-row span{white-space:nowrap;padding:9px 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:#3a465c;font:600 14px var(--f2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* spotlight */
+#mlist .mc{background:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),rgba(15,138,82,.13),transparent 70%),#fff}
+.segment-card{background:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),rgba(15,138,82,.12),transparent 70%),var(--paper)}
+.segment-card:hover,.segment-card:focus-visible{background:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),rgba(15,138,82,.12),transparent 70%),#fff}
+.prob li{background:radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px),rgba(15,138,82,.1),transparent 70%),#fff}
+/* benefícios em bento */
+.ben{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.ben>div:nth-child(1),.ben>div:nth-child(6){grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px}
+.ben>div:nth-child(1){background:radial-gradient(500px 260px at 90% 0,rgba(61,220,151,.22),transparent 70%),linear-gradient(135deg,#0a1c38,#0d2d4a);border-color:transparent}
+.ben>div:nth-child(6){background:linear-gradient(135deg,#0b7a49,#17a063);border-color:transparent}
+.ben>div:nth-child(1) h3,.ben>div:nth-child(6) h3{color:#fff;font-size:clamp(24px,2.3vw,32px)}
+.ben>div:nth-child(1) p{color:#c3d0e4}.ben>div:nth-child(6) p{color:#d9f4e6}
+.ben>div:nth-child(1) small{color:#3ddc97}.ben>div:nth-child(6) small{color:#fff}
+.ben>div:nth-child(1):before,.ben>div:nth-child(6):before{display:none}
+.ben>div:not(:nth-child(1)):not(:nth-child(6)){background:radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px),rgba(15,138,82,.1),transparent 70%),var(--paper)}
+/* case com foto de fundo */
+#case{position:relative;overflow:hidden}
+.case-photo{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 80%);mask-image:linear-gradient(90deg,transparent 5%,#000 80%);pointer-events:none}
+.case-photo.has-photo{opacity:.3}
+#case .wrap{position:relative;z-index:1}
+/* responsivo */
+@media(max-width:960px){.ben{grid-template-columns:1fr 1fr}.ben>div:nth-child(1){grid-column:1/-1}.ben>div:nth-child(6){grid-column:1/-1;min-height:0}.chip.c3{display:none}.chip.c1{left:0}.chip.c2{right:0}}
+@media(max-width:768px){.chip{display:none}.trust{margin-top:20px;font-size:13.5px;gap:8px 18px}.ben{grid-template-columns:1fr}.ben>div:nth-child(1){min-height:0}.marq{margin-top:20px;padding-top:18px}.marq-row span{padding:8px 14px;font-size:13px}.hero-aurora i{filter:blur(70px)}}
+@media(prefers-reduced-motion:reduce){.hero-aurora i,.chip,.marq-track{animation:none!important}.marq{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -415,7 +464,7 @@ window.MOVSEGURA_CONFIG={
         numero: país + DDD + número, só dígitos (ex.: 5524981350918) */
   whatsapp:{
     numero:"5524981350918",
-    mensagem:"Olá! Gostaria de saber mais sobre os serviços da MovSegura."
+    mensagem:"Olá! Gostaria de saber mais sobre os serviços da InnovaShip."
   },
 
   /* 2) E-MAIL — destino que recebe o diagnóstico (botão "Enviar por e-mail").
@@ -446,6 +495,7 @@ window.MOVSEGURA_CONFIG={
   imagens:{
     logo:"",                       /* logotipo do topo e do rodapé — use a versão para FUNDO ESCURO (branca/clara, PNG transparente) */
     hero:"",                       /* FOTO do topo da página (ex.: trabalhador de capacete na operação, formato paisagem, 1600px+) */
+    case:"",                       /* FOTO de fundo da seção "Case" (aparece suave sobre o azul; ex.: supervisor na operação ao entardecer) */
     solucao:"",                    /* FOTO da seção "Gestão integrada" (ex.: equipe em campo). Vazio = mostra uma tela do sistema */
     telas:{                        /* prints da seção "Telas do sistema" (também aparecem no topo e nos módulos) */
       imp:"",                      /* Importação inteligente de unidades */
@@ -498,18 +548,23 @@ document.addEventListener('DOMContentLoaded',()=>{
 </div></header>
 
 <main id="conteudo" tabindex="-1">
-<section class="hero" id="inicio"><div class="hero-photo" data-photo="hero" aria-hidden="true"></div><div class="wrap">
+<section class="hero" id="inicio"><div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-photo" data-photo="hero" aria-hidden="true"></div><div class="wrap">
 <div class="hero-grid">
 <div>
 <div class="kicker">Gestão de SST e operações</div>
 <h1 data-split data-hl="2">Mais segurança, produtividade e conformidade para sua operação.</h1>
 <p class="lead" data-r style="--d:350ms">A MovSegura é a plataforma completa para gerenciar riscos, equipes e obrigações de SST de forma simples, eficiente e integrada.</p>
 <div class="cta-row" data-r style="--d:480ms"><a class="btn btn-green" href="#solucao">Conhecer a plataforma <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" data-wa href="https://wa.me/5524981350918?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20InnovaShip." target="_blank" rel="noopener">Falar com um especialista</a></div>
+<ul class="trust" data-r style="--d:600ms"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Diagnóstico sem cadastro</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Atendimento direto pelo WhatsApp</li></ul>
 </div>
 <div class="hero-art"><div class="tilt">
 <div class="frame f1 clip"><i><b></b><b></b><b></b></i><img alt="Autocadastro integrado a EPIs — tela do sistema" data-from="auto"></div>
 <div class="frame f2 clip" style="transition-delay:.35s"><i><b></b><b></b><b></b></i><img alt="Importação inteligente de unidades — tela do sistema" data-from="imp"></div>
-</div></div>
+</div>
+<div class="chip c1" aria-hidden="true"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Inspeção concluída</b><small>Evidências anexadas</small></div></div>
+<div class="chip c2" aria-hidden="true"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>APR assinada</b><small>Plano de ação criado</small></div></div>
+<div class="chip c3" aria-hidden="true"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Treinamento registrado</b><small>Rastreabilidade garantida</small></div></div>
+</div>
 </div>
 <p class="source-note" style="color:#8fa3c0">Telas demonstrativas com dados ilustrativos. Recursos e fluxos sujeitos à validação na implantação.</p>
 </div></section>
@@ -519,7 +574,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div class="pil"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><strong>Aumente a eficiência</strong><span>Automatize processos e ganhe tempo.</span></div>
 <div class="pil"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="m8 12 3 3 5-6"/></svg><strong>Mantenha a conformidade</strong><span>Atenda às normas e obrigações com tranquilidade.</span></div>
 <div class="pil"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 4h7v7H4z"/><path d="M13 4h7v7h-7z"/><path d="M4 13h7v7H4z"/><path d="M13 13h7v7h-7z"/></svg><strong>Tenha mais controle</strong><span>Acompanhe tudo em um só lugar.</span></div>
-</div></div></section>
+</div></div>
+<div class="marq" aria-label="Rotinas e obrigações de SST atendidas pela plataforma"><div class="marq-track"><div class="marq-row"><span>NR-01 / GRO</span><span>PGR</span><span>PCMSO</span><span>LTCAT</span><span>ASO</span><span>APR</span><span>eSocial SST</span><span>Controle de EPI</span><span>DDS</span><span>GHE</span><span>Inspeções operacionais</span><span>Checklists de equipamentos</span><span>Dossiê do trabalhador</span></div><div class="marq-row" aria-hidden="true"><span>NR-01 / GRO</span><span>PGR</span><span>PCMSO</span><span>LTCAT</span><span>ASO</span><span>APR</span><span>eSocial SST</span><span>Controle de EPI</span><span>DDS</span><span>GHE</span><span>Inspeções operacionais</span><span>Checklists de equipamentos</span><span>Dossiê do trabalhador</span></div></div></div></section>
 
 
 <section id="problema" class="prob-sec"><div class="wrap prob">
@@ -579,7 +635,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div><h3>Operação integrada</h3><p>Gerencie suas rotinas em uma plataforma integrada.</p><small>Uma visão clara da operação.</small></div>
 </div></div></section>
 
-<section id="case" class="dark"><div class="wrap case">
+<section id="case" class="dark"><div class="case-photo" data-photo="case" aria-hidden="true"></div><div class="wrap case">
 <div><div class="kicker">Case Movcargas</div><h2 data-split>Uma solução nascida dentro da operação.</h2>
 <p class="lead" data-r>A MovSegura nasceu dos desafios de operações de alta movimentação e ritmo contínuo. A plataforma apoia o controle de EPIs, treinamentos e inspeções em tempo real.</p>
 <div class="stats" data-r><div><strong><b class="count" data-to="20">20</b>+</strong><span>anos de experiência da Movcargas</span></div><div><strong><b class="count" data-to="300">300</b>+</strong><span>colaboradores da Movcargas</span></div></div><a class="btn btn-ghost" href="#lead-form" style="margin-top:34px">Fazer o diagnóstico <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -753,5 +809,6 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{pas
 <script>(()=>{const d=document.querySelector('#privacy'),u=((window.MOVSEGURA_CONFIG||{}).privacidade||{}).url;
 document.addEventListener('click',e=>{const a=e.target.closest('a.priv-link');if(!a)return;e.preventDefault();if(u){window.open(u,'_blank','noopener');return}if(!d.open)d.showModal()});
 d.querySelector('#closePriv').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});})();</script>
+<script>(()=>{if(matchMedia('(hover:none)').matches)return;document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.mc,.ben>div,.segment-card,.prob li,.faq-item');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();</script>
 </body>
 </html>

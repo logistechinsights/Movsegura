@@ -659,6 +659,17 @@ img[data-empty]{display:none}
 /* Correção localizada: exibe permanentemente os itens 01, 02, 03 e 04 em Telas do sistema */
 #telas .viewer-list .vi[hidden]{display:grid!important}
 #telas .viewer-list{max-height:none!important;overflow:visible!important}
+
+/* Correção localizada: proporção das imagens do topo no celular */
+@media(max-width:768px){
+  .hero-art{width:100%;margin-top:24px;padding-bottom:18px;overflow:visible}
+  .hero-art .tilt{width:100%;display:grid;gap:12px;transform:none!important}
+  .hero-art .frame{position:relative;width:100%;left:auto;right:auto;bottom:auto;aspect-ratio:16/10;border-radius:12px}
+  .hero-art .frame i{position:relative;z-index:2;box-sizing:border-box}
+  .hero-art .frame img{display:block;width:100%;height:calc(100% - 32px);object-fit:contain;object-position:center top;background:#fff}
+  .hero-art .f2{display:none}
+  .hero-art .chip{display:none}
+}
 </style>
 
 </head>
@@ -1088,3 +1099,4 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
 </script>
 </body>
 </html>
+

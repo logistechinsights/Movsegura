@@ -622,12 +622,29 @@ img[data-empty]{display:none}
  .step p{font-size:15.5px;margin-top:6px}
 }
 
-/* ===== V22 — celular/tablet: foto do topo escurecida para o texto destacar ===== */
+/* ===== V23 — topo no celular/tablet: fundo limpo + foto em cartão nítido ===== */
+.hp-chip{display:none}
 @media(max-width:960px){
- .hero-photo{-webkit-mask-image:none;mask-image:none}
- .hero-photo.has-photo{opacity:1}
- .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,46,.94) 0%,rgba(8,26,52,.86) 38%,rgba(8,26,52,.82) 68%,rgba(7,22,46,.95) 100%)}
+ .hero{display:flex;flex-direction:column;padding:26px 0 70px}
+ .hero>.wrap{order:1}
+ .hero-aurora i{animation:none;filter:blur(64px)}
+ .hero-aurora i:nth-child(1){opacity:.3}
+ .hero-photo{order:2;position:relative;inset:auto;width:calc(100% - 40px);max-width:720px;margin:38px auto 0;aspect-ratio:var(--ar,2/1);border-radius:18px;background-color:#10294f;background-size:cover;background-position:center top;-webkit-mask-image:none;mask-image:none;
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 6px rgba(255,255,255,.04),0 44px 70px -26px rgba(0,0,0,.8),0 0 90px -20px rgba(61,220,151,.38);
+  transform:translateY(18px);transition:opacity .9s,transform .9s var(--ease)}
+ .hero-photo.has-photo{opacity:1;transform:none}
+ .hero-photo:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);background-size:260% 100%;background-position:120% 0;animation:hpsheen 2.6s ease 1.2s 2 both;pointer-events:none}
+ .hero.no-photo .hero-photo{display:none}
+ .hero:not(.no-photo) .hero-art{display:none}
+ .hp-chip{display:flex;position:absolute;align-items:center;gap:10px;padding:9px 15px 9px 9px;border-radius:14px;background:rgba(8,24,50,.92);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 36px -14px rgba(0,0,0,.75);color:#fff;font:700 13px/1.2 var(--f1);white-space:nowrap}
+ .hp-chip i{flex:none;width:28px;height:28px;border-radius:50%;background:#12a56a;display:grid;place-items:center}
+ .hp-chip svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+ .hp-chip small{display:block;font:500 11px var(--f2);color:#a9b8cf;margin-top:1px}
+ .hp1{left:-8px;top:-20px}.hp2{right:-8px;bottom:-20px}
 }
+@media(max-width:768px){.hero-photo{width:calc(100% - 32px);border-radius:16px}.hp1{left:-4px}.hp2{right:-4px}}
+@keyframes hpsheen{from{background-position:120% 0}to{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.hero-photo:before{animation:none}}
 </style>
 
 </head>
@@ -727,7 +744,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </div></header>
 
 <main id="conteudo" tabindex="-1">
-<section class="hero" id="inicio"><div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-photo" data-photo="hero" aria-hidden="true"></div><div class="wrap">
+<section class="hero" id="inicio"><div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-photo" data-photo="hero" aria-hidden="true"><span class="hp-chip hp1"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>Inspeção concluída<small>Evidências anexadas</small></span></span><span class="hp-chip hp2"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>Treinamento registrado<small>Rastreabilidade garantida</small></span></span></div><div class="wrap">
 <div class="hero-grid">
 <div>
 <div class="kicker">Gestão de SST e operações</div>
@@ -914,7 +931,7 @@ useUrl($('#logo'),IMG.logo);
 document.querySelectorAll('.demo-screen').forEach(i=>slot(i,(IMG.telas||{})[i.dataset.k],i.dataset.emb));
 document.querySelectorAll('[data-from]').forEach(i=>{const d=document.querySelector('.demo-screen[data-k="'+i.dataset.from+'"]');slot(i,(IMG.telas||{})[i.dataset.from],d&&d.dataset.emb)});
 document.querySelectorAll('[data-logo]').forEach(i=>cp(i,$('#logo')));
-document.querySelectorAll('[data-photo]').forEach(el=>{const u=(IMG[el.dataset.photo]||'').trim();if(!u)return;const t=new Image();t.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';el.classList.add('has-photo');const h=el.closest('.hero');h&&h.classList.add('has-photo')};t.src=u});
+document.querySelectorAll('[data-photo]').forEach(el=>{const u=(IMG[el.dataset.photo]||'').trim(),h=el.closest('.hero'),fail=()=>{h&&h.classList.add('no-photo')};if(!u){fail();return}const t=new Image();t.onload=()=>{el.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';el.style.setProperty('--ar',Math.min(2.4,Math.max(1.1,t.naturalWidth/t.naturalHeight)).toFixed(3));el.classList.add('has-photo');h&&h.classList.add('has-photo')};t.onerror=fail;t.src=u});
 const WAC=CFG.whatsapp||{},waHref='https://wa.me/'+(WAC.numero||'5524981350918')+'?text='+encodeURIComponent(WAC.mensagem||'');document.querySelectorAll('[data-wa]').forEach(a=>a.href=waHref);
 // títulos palavra por palavra
 document.querySelectorAll('[data-split]').forEach(h=>{const ws=h.textContent.trim().split(/\s+/),hl=+(h.dataset.hl||0);h.innerHTML=ws.map((x,i)=>'<span class="w'+(hl&&i>=ws.length-hl?' hl':'')+'"><span style="--i:'+i+'">'+x+'</span></span>').join(' ')});

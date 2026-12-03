@@ -1749,11 +1749,11 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
     const controls = document.createElement('div');
     controls.className = 'segment-share';
 
-    const shareLink = document.createElement('a');
+    const shareLink = document.createElement('button');
+    shareLink.type = 'button';
     shareLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>';
-    shareLink.href = target.toString();
-    shareLink.title = 'Link para compartilhar';
-    shareLink.setAttribute('aria-label', 'Abrir link para compartilhar o segmento ' + name);
+    shareLink.title = 'Compartilhar segmento';
+    shareLink.setAttribute('aria-label', 'Compartilhar link do segmento ' + name);
 
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
@@ -1762,28 +1762,63 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
     copyButton.innerHTML = copyIcon;
     copyButton.title = 'Copiar link';
     copyButton.setAttribute('aria-label', 'Copiar link do segmento ' + name);
+    const copyValue = async value => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.left = '-9999px';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Falha ao copiar');
+      return true;
+    };
+
+    const showCopied = button => {
+      button.innerHTML = checkIcon;
+      button.classList.add('is-copied');
+      button.title = 'Link copiado';
+      window.setTimeout(() => {
+        button.innerHTML = button === shareLink ? shareIcon : copyIcon;
+        button.classList.remove('is-copied');
+        button.title = button === shareLink ? 'Compartilhar segmento' : 'Copiar link';
+      }, 2200);
+    };
+
+    const shareIcon = shareLink.innerHTML;
+    shareLink.addEventListener('click', async () => {
+      const value = target.toString();
+      const data = {title: name + ' | MovSegura', text: 'Conheça as soluções MovSegura para ' + name + '.', url: value};
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+        } else {
+          await copyValue(value);
+          showCopied(shareLink);
+        }
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+        try { await copyValue(value); showCopied(shareLink); } catch (_) { window.prompt('Copie o link do segmento:', value); }
+      }
+    });
+
     copyButton.addEventListener('click', async () => {
       const value = target.toString();
       try {
-        await navigator.clipboard.writeText(value);
-        copyButton.innerHTML = checkIcon; copyButton.classList.add('is-copied'); copyButton.title = 'Link copiado';
+        await copyValue(value);
+        showCopied(copyButton);
       } catch (_) {
-        const field = document.createElement('textarea');
-        field.value = value;
-        field.setAttribute('readonly', '');
-        field.style.position = 'fixed';
-        field.style.opacity = '0';
-        document.body.appendChild(field);
-        field.select();
-        try {
-          document.execCommand('copy');
-          copyButton.innerHTML = checkIcon; copyButton.classList.add('is-copied'); copyButton.title = 'Link copiado';
-        } catch (_) {
-          copyButton.innerHTML = copyIcon; copyButton.title = 'Não foi possível copiar';
-        }
-        field.remove();
+        window.prompt('Copie o link do segmento:', value);
       }
-      window.setTimeout(() => { copyButton.innerHTML = copyIcon; copyButton.classList.remove('is-copied'); copyButton.title = 'Copiar link'; }, 2200);
     });
 
     controls.append(shareLink, copyButton);

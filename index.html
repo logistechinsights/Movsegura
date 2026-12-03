@@ -1267,9 +1267,12 @@ body{background:#f3f8fd;color:var(--ink)}
 .hero .trust{color:#2d4b67!important;text-shadow:none!important}
 .hero .trust svg{stroke:#14905f;color:#14905f}
 @media(max-width:960px){
-  .hero:after{background:linear-gradient(180deg,rgba(247,251,255,.96),rgba(240,248,254,.8))!important}
-  .hero-photo{background-position:62% center!important}
+  .hero{padding:44px 0 250px!important;min-height:0!important}
+  .hero-photo:after{display:none!important}
+  .hero-photo{inset:0!important;filter:none!important;background-size:auto 330px!important;background-position:68% 100%!important;opacity:1!important;-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - 300px),#000 calc(100% - 230px))!important;mask-image:linear-gradient(180deg,transparent calc(100% - 300px),#000 calc(100% - 230px))!important}
+  .hero:after{background:linear-gradient(180deg,#f7fbff 0%,rgba(247,251,255,.97) 52%,rgba(240,248,254,.55) 74%,rgba(240,248,254,0) 100%)!important}
 }
+@media(max-width:560px){.hero-photo{background-size:auto 300px!important;background-position:72% 100%!important}.hero{padding-bottom:230px!important}}
 
 /* ---------- cabeçalho / faixas claras ---------- */
 .strip{background:#fff}
@@ -1466,8 +1469,16 @@ window.MOVSEGURA_CONFIG={
        6 Gestão hospitalar · 7 DDS na pavimentação · 8 Manutenção elétrica · 9 Transporte de cargas · 10 Checklist de empilhadeiras
        Use fotos autorizadas ou de bancos gratuitos (Unsplash, Pexels, Pixabay) e confira a licença. */
     carrossel:[
-      {url:"",credit:""},{url:"",credit:""},{url:"",credit:""},{url:"",credit:""},{url:"",credit:""},
-      {url:"",credit:""},{url:"",credit:""},{url:"",credit:""},{url:"",credit:""},{url:"",credit:""}
+      {url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",credit:"Agricultura"},
+      {url:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",credit:"Equipes operacionais e segurança"},
+      {url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",credit:"Treinamento em ambiente rural"},
+      {url:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",credit:"Carga e descarga"},
+      {url:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85",credit:"Facilities e conservação"},
+      {url:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85",credit:"Gestão hospitalar"},
+      {url:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",credit:"Segurança na pavimentação"},
+      {url:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85",credit:"Manutenção elétrica"},
+      {url:"https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=85",credit:"Transporte de cargas"},
+      {url:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",credit:"Operação e inspeção industrial"}
     ]
   }
 };
@@ -1892,9 +1903,13 @@ next.onclick=async()=>{if(step===4){dlg.close();return}if(step===3){const f=docu
 let lastFocus=null;dlg.addEventListener('close',()=>{track('diagnostico_fechado',{etapa:step+1});lastFocus&&lastFocus.focus&&lastFocus.focus()});function openDiag(e){e.preventDefault();lastFocus=document.activeElement;moduleIntent=e.currentTarget.dataset.pain||'';const chosen=e.currentTarget.dataset.segment||'';step=chosen?1:0;state={segment:chosen,pains:[]};show();if(!dlg.open)dlg.showModal()}
 document.querySelector('#lead-form').onclick=openDiag;document.querySelectorAll('a[href="#lead-form"]').forEach(a=>a.onclick=openDiag);document.querySelectorAll('.segment-card').forEach(el=>{el.tabIndex=0;el.style.cursor='pointer';el.onclick=openDiag;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openDiag(e)}});document.querySelectorAll('.module-link').forEach(btn=>btn.onclick=openDiag);document.querySelectorAll('.faq-q').forEach(btn=>btn.onclick=()=>btn.parentElement.classList.toggle('active'));
 const slides=[];(()=>{const info={"OPERAÇÕES INDUSTRIAIS":["Operações industriais","Gestão de riscos, inspeções e evidências conectadas à rotina."],"GESTÃO E INSPEÇÕES":["Gestão e inspeções","Checklists, desvios e planos de ação acompanhados por quem decide."],"ENERGIA E INFRAESTRUTURA":["Energia e infraestrutura","APR e controle de riscos antes de cada intervenção."],"LOGÍSTICA E ARMAZENAGEM":["Logística e armazenagem","Equipamentos, equipes e treinamentos em operações de alta movimentação."],"INDÚSTRIA DE PROCESSOS":["Indústria de processos","Turnos, máquinas e capacitações com histórico rastreável."]};
-document.querySelectorAll('#segmentos .ms-industry-tile').forEach(t=>{const raw=t.style.getPropertyValue('--tile-image')||'';const m=raw.match(/url\(\s*["']?([^"')]+)["']?\s*\)/);if(!m)return;const k=(t.querySelector('.ms-industry-copy span')||{}).textContent||'';const d=info[k.trim()]||[k,''];slides.push({src:m[1],title:d[0],desc:d[1],source:'',fallback:''})})})();const ONLY_C=((window.MOVSEGURA_CONFIG||{}).imagens||{}).somenteLinks!==false;
+const seg=[];document.querySelectorAll('#segmentos .ms-industry-tile').forEach(t=>{const raw=t.style.getPropertyValue('--tile-image')||'';const m=raw.match(/url\(\s*["']?([^"')]+)["']?\s*\)/);if(!m)return;const k=((t.querySelector('.ms-industry-copy span')||{}).textContent||'').trim();const d=info[k]||[k,''];seg.push({src:m[1],title:d[0],desc:d[1],source:'',fallback:''})});
+/* fotos do config (Unsplash etc.): legenda = credit; links repetidos são ignorados; se um link falhar, entra uma foto de segmento embutida */
+const cfg=(window.MOVSEGURA_PHOTOS||[]).filter(p=>p&&(p.url||'').trim()),seen=new Set();
+cfg.forEach((p,n)=>{const u=p.url.trim();if(seen.has(u))return;seen.add(u);const fb=seg[n%Math.max(seg.length,1)]||{src:'',desc:''};slides.push({src:u,title:p.credit||fb.title||'Operação',desc:'',source:'',fallback:fb.src})});
+if(!slides.length)seg.forEach(x=>slides.push(x))})();const ONLY_C=((window.MOVSEGURA_CONFIG||{}).imagens||{}).somenteLinks!==false;
 function hideStage(){const c=document.querySelector('#case .case');c&&c.classList.add('no-stage')}
-slides.forEach((s,i)=>{const p=(window.MOVSEGURA_PHOTOS||[])[i];if(p&&p.url){s.src=p.url;s.source=p.credit||'';s.__u=1}});
+
 if(ONLY_C){const keep=slides.filter(s=>s.__u);slides.length=0;keep.forEach(s=>{s.fallback='';slides.push(s)})}let slideIndex=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const slideImg=document.querySelector('#heroSlide'),slideCaption=document.querySelector('#heroCaption'),dots=document.querySelector('#slideDots');function renderSlide(){let d=slides[slideIndex];slideImg.onerror=()=>{slideImg.onerror=null;if(d.fallback){slideImg.src=d.fallback;return}const k=slides.indexOf(d);if(k>-1)slides.splice(k,1);if(!slides.length){hideStage();return}slideIndex%=slides.length;renderSlide();slideControls()};slideImg.src=d.src;slideImg.alt=d.title;slideCaption.innerHTML='<strong>'+d.title+'</strong><br>'+d.desc+'<small class="photo-credit">'+d.source+'</small>';dots.innerHTML=slides.map((_,i)=>'<button aria-label="Imagem '+(i+1)+'" class="dot '+(i===slideIndex?'active':'')+'" data-slide="'+i+'"></button>').join('');dots.querySelectorAll('button').forEach(b=>b.onclick=()=>{slideIndex=Number(b.dataset.slide);renderSlide()})}function shiftSlide(n){slideIndex=(slideIndex+n+slides.length)%slides.length;renderSlide()}document.querySelector('#prevSlide').onclick=()=>shiftSlide(-1);document.querySelector('#nextSlide').onclick=()=>shiftSlide(1);const pause=document.querySelector('#pauseSlide');function pauseLabel(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Retomar rotação':'Pausar rotação')}pause.onclick=()=>{paused=!paused;pauseLabel()};pauseLabel();function slideControls(){const c=document.querySelector('.slide-controls');if(c)c.style.display=slides.length>1?'':'none'}if(slides.length){renderSlide();slideControls()}else hideStage();setInterval(()=>{if(slides.length>1&&!paused&&!document.hidden&&!dlg.open)shiftSlide(1)},5500);});</script>
 <dialog id="privacy" aria-labelledby="privT"><div class="dialog-head"><div><span class="eyebrow">LGPD</span><h2 id="privT">Política de privacidade</h2></div><button aria-label="Fechar" id="closePriv" type="button">×</button></div>
 <!-- Texto-modelo: revise com o jurídico da empresa antes de publicar (ou informe a URL da sua política em MOVSEGURA_CONFIG.privacidade.url). -->
@@ -2179,4 +2194,3 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
 
 </body>
 </html>
-

@@ -1174,6 +1174,32 @@ body.ms-inner-view main > section.ms-active-page > .wrap{animation:msPageEnter .
  .hero .hero-photo,.hero.no-photo .hero-photo{background-position:74% center!important}
  .hero:after{background:linear-gradient(90deg,rgba(7,22,39,.76) 0%,rgba(7,22,39,.58) 60%,rgba(7,22,39,.18) 100%)!important}
 }
+
+/* Imagem da seção Nossa história, posicionada na coluna esquerda */
+#sobre .about-intro-image{
+  position:relative;
+  width:100%;
+  max-width:460px;
+  height:clamp(230px,25vw,300px);
+  margin:44px 0 0;
+  overflow:hidden;
+  border-radius:18px;
+  background:#eaf2f7;
+  box-shadow:0 18px 42px rgba(18,50,78,.14);
+}
+#sobre .about-intro-image::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,31,51,0) 58%,rgba(8,31,51,.20) 100%);
+}
+#sobre .about-intro-image img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  transition:transform .6s ease;
+}
+#sobre .about-intro-image:hover img{transform:scale(1.025)}
+@media(max-width:768px){
+  #sobre .about-intro-image{max-width:none;height:230px;margin:30px 0 0;border-radius:14px}
+  #sobre .about-intro-image:hover img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1445,6 +1471,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       <a class="btn btn-green" href="#/projeto">Conheça o Projeto MovSegura
         <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
+      <figure class="about-intro-image" aria-label="Operação que inspirou a criação da MovSegura">
+        <img id="aboutStoryImage" alt="Ambiente operacional que inspirou o desenvolvimento da plataforma MovSegura" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div class="about-story">
       <p><strong>Nossa história — Nascemos de uma necessidade real da operação</strong></p>
@@ -2148,6 +2177,21 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
   document.addEventListener('click',event=>{if(!menu.hidden && !menu.contains(event.target) && !button.contains(event.target)) closeMenu();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape') closeMenu();});
   window.addEventListener('resize',()=>{if(window.innerWidth>768) closeMenu();});
+})();
+</script>
+
+
+<script id="movsegura-about-story-image">
+(function(){
+  const image=document.getElementById('aboutStoryImage');
+  const config=window.MOVSEGURA_CONFIG && window.MOVSEGURA_CONFIG.imagens;
+  if(!image || !config) return;
+  const source=(config.case && String(config.case).trim()) || config.hero;
+  if(source) image.src=source;
+  image.addEventListener('error',function(){
+    if(config.hero && image.src!==config.hero) image.src=config.hero;
+    else image.closest('.about-intro-image')?.remove();
+  },{once:true});
 })();
 </script>
 

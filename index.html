@@ -1161,14 +1161,18 @@ body.ms-inner-view main > section.ms-active-page > .wrap{animation:msPageEnter .
  .hero .hero-photo,.hero.no-photo .hero-photo{
   display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;z-index:0!important;
   width:100%!important;height:100%!important;opacity:1!important;background-size:cover!important;
-  background-repeat:no-repeat!important;background-position:66% center!important;-webkit-mask-image:none!important;mask-image:none!important
+  background-repeat:no-repeat!important;background-position:72% center!important;-webkit-mask-image:none!important;mask-image:none!important;
+  filter:brightness(1.12) saturate(1.06)!important
  }
- .hero:after{z-index:1!important;background:linear-gradient(90deg,rgba(7,22,39,.88) 0%,rgba(7,22,39,.72) 48%,rgba(7,22,39,.38) 100%)!important}
+ .hero:after{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(7,22,39,.78) 0%,rgba(7,22,39,.60) 48%,rgba(7,22,39,.20) 100%)!important
+ }
  .hero .wrap{position:relative!important;z-index:2!important}
 }
 @media(max-width:430px){
- .hero .hero-photo,.hero.no-photo .hero-photo{background-position:68% center!important}
- .hero:after{background:linear-gradient(90deg,rgba(7,22,39,.90) 0%,rgba(7,22,39,.70) 58%,rgba(7,22,39,.34) 100%)!important}
+ .hero .hero-photo,.hero.no-photo .hero-photo{background-position:74% center!important}
+ .hero:after{background:linear-gradient(90deg,rgba(7,22,39,.76) 0%,rgba(7,22,39,.58) 60%,rgba(7,22,39,.18) 100%)!important}
 }
 </style>
 </head>
@@ -2149,4 +2153,3 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
 
 </body>
 </html>
-

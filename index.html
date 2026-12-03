@@ -1986,6 +1986,61 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
 
 
 
+<script id="movsegura-navigation-fix">
+(function(){
+  const header=document.querySelector('header.top');
+  const topOffset=()=>header ? Math.ceil(header.getBoundingClientRect().height)+12 : 84;
+  const closeMenus=()=>{
+    document.querySelectorAll('.dd').forEach(dd=>dd.classList.remove('is-open'));
+    document.querySelectorAll('.dd-b').forEach(btn=>btn.setAttribute('aria-expanded','false'));
+    const mobile=document.getElementById('ms-mobile-menu');
+    const toggle=document.querySelector('.ms-mobile-menu-toggle');
+    if(mobile) mobile.hidden=true;
+    if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu de navegação')}
+  };
+  const scrollToSection=id=>{
+    const target=document.getElementById(id);
+    if(!target) return false;
+    const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-topOffset());
+    window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    return true;
+  };
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[href^="#"]');
+    if(!anchor || anchor.classList.contains('priv-link')) return;
+    const href=anchor.getAttribute('href')||'';
+    if(!href || href==='#' || href==='#lead-form' || href.startsWith('#/')) return;
+    const id=decodeURIComponent(href.slice(1));
+    if(!document.getElementById(id)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeMenus();
+    // Se o usuário estiver em uma página interna, restaura a página principal antes de rolar.
+    if(document.body.classList.contains('ms-inner-view')){
+      history.pushState(null,'',location.pathname+location.search+'#'+id);
+      document.body.classList.remove('ms-inner-view');
+      document.querySelectorAll('main#conteudo > section').forEach(section=>{section.classList.remove('ms-active-page');section.removeAttribute('aria-hidden')});
+    }else if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToSection(id)));
+  },true);
+  // Torna os dropdowns confiáveis também por clique e teclado.
+  document.querySelectorAll('.dd-b').forEach(btn=>{
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click',event=>{
+      event.preventDefault();event.stopPropagation();
+      const dd=btn.closest('.dd'),open=!dd.classList.contains('is-open');
+      document.querySelectorAll('.dd').forEach(item=>item.classList.remove('is-open'));
+      document.querySelectorAll('.dd-b').forEach(item=>item.setAttribute('aria-expanded','false'));
+      dd.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',String(open));
+    });
+  });
+  document.addEventListener('click',event=>{if(!event.target.closest('.dd'))document.querySelectorAll('.dd').forEach(dd=>dd.classList.remove('is-open'))});
+})();
+</script>
+<style id="movsegura-navigation-fix-style">
+.dd.is-open .dd-m{opacity:1;visibility:visible;transform:none}.dd.is-open .dd-b svg{transform:rotate(180deg)}
+</style>
+
 <script id="movsegura-mobile-menu-controller">
 (function(){
   const button=document.querySelector('.ms-mobile-menu-toggle');

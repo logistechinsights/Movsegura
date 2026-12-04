@@ -1248,6 +1248,29 @@ body.ms-inner-view main > section.ms-active-page > .wrap{animation:msPageEnter .
 @media(max-width:980px){.ms-contact-grid{grid-template-columns:1fr;gap:36px}.ms-contact-card{max-width:720px}.ms-contact-page{padding-top:18px}}
 @media(max-width:640px){.ms-contact-page{padding:10px 0 58px}.ms-contact-hero{padding:28px 0 16px}.ms-contact-grid{margin-top:8px}.ms-contact-columns,.ms-contact-form{grid-template-columns:1fr}.ms-contact-field.full,.ms-contact-submit,.ms-contact-note,.ms-contact-status{grid-column:1}.ms-contact-card{padding:25px 18px;border-radius:20px}.ms-contact-info h2{font-size:30px}.ms-contact-columns{gap:16px}.ms-contact-socials{margin-bottom:24px}}
 </style>
+
+<style id="movsegura-mobile-inner-page-order-fix">
+/* No celular, o conteúdo da página interna aparece antes do CTA verde. */
+@media (max-width: 768px){
+  body.ms-inner-view main{
+    display:flex;
+    flex-direction:column;
+  }
+  body.ms-inner-view main > section.ms-active-page{
+    order:1;
+  }
+  body.ms-inner-view main > section.cta{
+    order:2;
+    margin-top:0;
+  }
+  body.ms-inner-view #contato.ms-active-page{
+    padding-top:18px;
+  }
+  body.ms-inner-view #contato.ms-active-page .ms-contact-hero{
+    padding-top:24px;
+  }
+}
+</style>
 </head>
 <body>
 <script>
@@ -1631,11 +1654,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div class="faq-item"><button class="faq-q">Como posso falar com a equipe?<span>+</span></button><div class="faq-a"><div><p>Faça o diagnóstico sem cadastro, conheça as soluções e, se desejar uma demonstração, informe seu telefone e e-mail na etapa final — ou chame a equipe direto pelo botão do WhatsApp.</p></div></div></div>
 </div></div></section>
 
-<section class="cta"><div class="wrap"><div class="cta-card">
-<svg viewBox="0 0 24 24" aria-hidden="true" class="cta-ico"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-<div class="cta-txt"><h2>Pronto para transformar a gestão da sua operação?</h2><p>Solicite uma demonstração e descubra o poder da MovSegura. Faça o diagnóstico sem cadastro ou fale direto com a equipe.</p></div>
-<div class="cta-btns"><a class="btn btn-white" href="#lead-form">Solicitar demonstração <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" data-wa href="https://wa.me/5524981350918?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Movsegura." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-</div></div></section>
+
 
 <section id="contato" class="ms-contact-page" aria-labelledby="ms-contact-title">
  <div class="wrap">

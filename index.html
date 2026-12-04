@@ -1271,6 +1271,81 @@ body.ms-inner-view main > section.ms-active-page > .wrap{animation:msPageEnter .
   }
 }
 </style>
+
+<style id="movsegura-contact-inspired-redesign">
+/* Contato reorganizado com leitura editorial, inspirado na referência enviada. */
+#contato.ms-contact-page{--contact-blue:#123a5a;--contact-green:#20c98a;--contact-soft:#f5f8fb;background:#fff;padding:0 0 96px;overflow:hidden}
+#contato>.wrap{width:100%;max-width:none}
+#contato .ms-contact-hero{position:relative;isolation:isolate;min-height:520px;padding:92px max(7vw,calc((100vw - 1180px)/2)) 74px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(90deg,rgba(5,25,43,.94),rgba(7,44,61,.64)),var(--contact-hero-image,linear-gradient(135deg,#102d48,#14845f));background-size:cover;background-position:center}
+#contato .ms-contact-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(4,20,35,.58),transparent 58%)}
+#contato .ms-contact-kicker{color:#69e8ad;font-size:13px;font-weight:900;letter-spacing:.25em;margin-bottom:20px}
+#contato .ms-contact-kicker:before{display:none}
+#contato .ms-contact-hero h1{max-width:820px;margin:0 0 22px;color:#fff;font-size:clamp(48px,5.4vw,78px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+#contato .ms-contact-hero p{max-width:720px;margin:0;color:rgba(255,255,255,.86);font-size:clamp(18px,1.7vw,24px);line-height:1.55}
+#contato .ms-contact-grid{width:min(1180px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);gap:72px;padding-top:74px;align-items:start}
+#contato .ms-contact-info{padding:0}
+#contato .ms-contact-socials{gap:12px;margin:0 0 44px}
+#contato .ms-contact-social{width:50px;height:50px;border:0;background:#eef3f6;color:var(--contact-blue);box-shadow:none}
+#contato .ms-contact-social:hover{background:var(--contact-green);color:#fff}
+#contato .ms-contact-info h2{max-width:560px;margin:0 0 34px;color:var(--contact-green);font-size:clamp(38px,4.2vw,60px);line-height:1.08;letter-spacing:-.04em}
+#contato .ms-contact-hours{padding:0 0 30px;border-bottom:1px solid #dfe7ec}
+#contato .ms-contact-hours-icon{background:transparent;color:var(--contact-blue);padding:0;width:34px;height:34px}
+#contato .ms-contact-label,#contato .ms-contact-group h3,#contato .ms-contact-address h3{color:var(--contact-blue);font-size:13px;letter-spacing:.22em;font-weight:900;text-transform:uppercase}
+#contato .ms-contact-muted{font-size:16px;color:#667686}
+#contato .ms-contact-columns{gap:32px;margin-top:30px}
+#contato .ms-contact-item{color:var(--contact-green)}
+#contato .ms-contact-item a{color:#172b3d;font-weight:750;text-decoration:none}
+#contato .ms-contact-address{margin-top:34px;padding-top:30px;border-top:1px solid #dfe7ec}
+#contato .ms-contact-address-row{color:#647282;font-size:17px;line-height:1.65}
+#contato .ms-map-btn{margin-top:20px;border-radius:999px;background:#fff;border:1px solid #dfe7ec;color:var(--contact-blue);box-shadow:0 12px 30px rgba(15,50,78,.08);font-weight:850}
+#contato .ms-map-btn span{background:var(--contact-green);color:#06354b;border-radius:50%}
+#contato .ms-contact-card{border:1px solid #e1e8ed;border-radius:34px;background:#fff;padding:48px;box-shadow:0 28px 70px rgba(18,58,90,.12)}
+#contato .ms-contact-card h2{color:var(--contact-blue);font-size:30px;line-height:1.15;text-align:center;text-transform:uppercase;letter-spacing:.14em}
+#contato .ms-contact-card>p{text-align:center;color:#6b7987;margin:12px auto 30px;max-width:420px}
+#contato .ms-contact-form{gap:18px}
+#contato .ms-contact-field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#contato .ms-contact-field input,#contato .ms-contact-field select,#contato .ms-contact-field textarea{min-height:60px;border:1px solid #dce4e9;border-radius:999px;background:#fff;padding:0 24px;color:#18324a;font-size:16px;box-shadow:0 5px 12px rgba(17,48,72,.07)}
+#contato .ms-contact-field textarea{min-height:130px;border-radius:24px;padding-top:18px;resize:vertical}
+#contato .ms-contact-submit{min-height:60px;border:0;border-radius:999px;background:linear-gradient(90deg,#14b878,#28d998);color:#fff;font-size:17px;font-weight:900;box-shadow:0 14px 28px rgba(23,190,126,.25)}
+#contato .ms-contact-submit:hover{transform:translateY(-2px);filter:saturate(1.08)}
+#contato .ms-contact-note{text-align:center;color:#8794a0}
+body.ms-inner-view .ms-page-back{position:absolute;z-index:8;top:88px;left:max(5vw,24px);color:#fff;background:rgba(5,25,43,.42);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px}
+@media(max-width:820px){
+ #contato.ms-contact-page{padding-bottom:72px}
+ #contato .ms-contact-hero{min-height:525px;padding:64px 32px 58px;background-position:center}
+ #contato .ms-contact-hero h1{font-size:clamp(42px,11vw,62px);max-width:520px}
+ #contato .ms-contact-hero p{font-size:19px;line-height:1.55}
+ #contato .ms-contact-grid{width:100%;display:flex;flex-direction:column;gap:46px;padding:62px 32px 0}
+ #contato .ms-contact-info,#contato .ms-contact-card{width:100%}
+ #contato .ms-contact-card{padding:38px 28px;border-radius:28px}
+ body.ms-inner-view .ms-page-back{top:76px;left:20px}
+}
+@media(max-width:520px){
+ #contato .ms-contact-hero{min-height:520px;padding:94px 24px 48px}
+ #contato .ms-contact-hero h1{font-size:44px;line-height:1.04}
+ #contato .ms-contact-hero p{font-size:17px}
+ #contato .ms-contact-grid{padding:52px 24px 0}
+ #contato .ms-contact-social{width:46px;height:46px}
+ #contato .ms-contact-info h2{font-size:42px}
+ #contato .ms-contact-columns{grid-template-columns:1fr}
+ #contato .ms-contact-card{padding:34px 20px}
+ #contato .ms-contact-card h2{font-size:24px;letter-spacing:.12em}
+ #contato .ms-contact-form{grid-template-columns:1fr}
+ #contato .ms-contact-field{grid-column:1/-1}
+ body.ms-inner-view .ms-page-back{top:78px;font-size:0;width:42px;height:42px;padding:0;justify-content:center}
+ body.ms-inner-view .ms-page-back:first-letter{font-size:20px}
+}
+</style>
+<script id="movsegura-contact-hero-loader">
+document.addEventListener('DOMContentLoaded',function(){
+ var hero=document.querySelector('#contato .ms-contact-hero');
+ var cfg=window.MOVSEGURA_CONFIG&&window.MOVSEGURA_CONFIG.imagens;
+ if(!hero||!cfg)return;
+ var image=(cfg.sobre&&String(cfg.sobre).trim())||(cfg.case&&String(cfg.case).trim())||(cfg.hero&&String(cfg.hero).trim());
+ if(image)hero.style.setProperty('--contact-hero-image','url("'+image.replace(/"/g,'\\"')+'")');
+});
+</script>
+
 </head>
 <body>
 <script>
@@ -1682,12 +1757,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     <h2>Agende uma apresentação</h2><p>Preencha os dados e a equipe entrará em contato para entender sua operação.</p>
     <form class="ms-contact-form" id="ms-contact-form" action="https://formsubmit.co/comercial@movsegura.com.br" method="POST">
      <input type="hidden" name="_subject" value="Novo contato pelo site MovSegura"><input type="hidden" name="_captcha" value="false">
-     <div class="ms-contact-field"><label for="mc-name">Nome*</label><input id="mc-name" name="nome" autocomplete="name" required></div>
-     <div class="ms-contact-field"><label for="mc-company">Empresa*</label><input id="mc-company" name="empresa" autocomplete="organization" required></div>
-     <div class="ms-contact-field"><label for="mc-email">E-mail corporativo*</label><input id="mc-email" type="email" name="email" autocomplete="email" required></div>
-     <div class="ms-contact-field"><label for="mc-phone">Telefone/WhatsApp*</label><input id="mc-phone" type="tel" name="telefone" autocomplete="tel" required></div>
+     <div class="ms-contact-field"><label for="mc-name">Nome*</label><input id="mc-name" name="nome" placeholder="Nome*" autocomplete="name" required></div>
+     <div class="ms-contact-field"><label for="mc-company">Empresa*</label><input id="mc-company" name="empresa" placeholder="Empresa*" autocomplete="organization" required></div>
+     <div class="ms-contact-field"><label for="mc-email">E-mail corporativo*</label><input id="mc-email" type="email" name="email" placeholder="E-mail corporativo*" autocomplete="email" required></div>
+     <div class="ms-contact-field"><label for="mc-phone">Telefone/WhatsApp*</label><input id="mc-phone" type="tel" name="telefone" placeholder="Telefone/WhatsApp*" autocomplete="tel" required></div>
      <div class="ms-contact-field full"><label for="mc-interest">Assunto</label><select id="mc-interest" name="assunto"><option>Demonstração da plataforma</option><option>Informações comerciais</option><option>Parcerias</option><option>Suporte</option><option>Outro assunto</option></select></div>
-     <div class="ms-contact-field full"><label for="mc-message">Como podemos ajudar?*</label><textarea id="mc-message" name="mensagem" required></textarea></div>
+     <div class="ms-contact-field full"><label for="mc-message">Como podemos ajudar?*</label><textarea id="mc-message" name="mensagem" placeholder="Como podemos ajudar?*" required></textarea></div>
      <button class="ms-contact-submit" type="submit">Enviar mensagem</button><p class="ms-contact-note">Ao enviar, você concorda com o tratamento dos dados para retorno do contato.</p><p id="ms-contact-status" class="ms-contact-status" aria-live="polite"></p>
     </form>
    </div>

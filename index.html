@@ -1176,30 +1176,11 @@ body.ms-inner-view main > section.ms-active-page > .wrap{animation:msPageEnter .
 }
 
 /* Imagem da seção Nossa história, posicionada na coluna esquerda */
-#sobre .about-intro-image{
-  position:relative;
-  width:100%;
-  max-width:460px;
-  height:clamp(230px,25vw,300px);
-  margin:44px 0 0;
-  overflow:hidden;
-  border-radius:18px;
-  background:#eaf2f7;
-  box-shadow:0 18px 42px rgba(18,50,78,.14);
-}
-#sobre .about-intro-image::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,31,51,0) 58%,rgba(8,31,51,.20) 100%);
-}
-#sobre .about-intro-image img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
-  transition:transform .6s ease;
-}
+#sobre .about-intro-image{position:relative;width:100%;max-width:460px;height:clamp(230px,25vw,300px);margin:44px 0 0;overflow:hidden;border-radius:18px;background:#eaf2f7;box-shadow:0 18px 42px rgba(18,50,78,.14)}
+#sobre .about-intro-image::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,31,51,0) 58%,rgba(8,31,51,.20) 100%)}
+#sobre .about-intro-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
 #sobre .about-intro-image:hover img{transform:scale(1.025)}
-@media(max-width:768px){
-  #sobre .about-intro-image{max-width:none;height:230px;margin:30px 0 0;border-radius:14px}
-  #sobre .about-intro-image:hover img{transform:none}
-}
+@media(max-width:768px){#sobre .about-intro-image{max-width:none;height:230px;margin:30px 0 0;border-radius:14px}#sobre .about-intro-image:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -1212,21 +1193,27 @@ window.MOVSEGURA_CONFIG={
   /* 1) WHATSAPP — botão flutuante e botão "enviar por WhatsApp" do diagnóstico.
         numero: país + DDD + número, só dígitos (ex.: 5524981350918) */
   whatsapp:{
-    numero:"5524981350918",
+    numero:"5524993029437",
     mensagem:"Olá! Gostaria de saber mais sobre os serviços da MovSegura."
   },
 
-  /* 2) E-MAIL — destino que recebe o diagnóstico (botão "Enviar por e-mail").
-        Se ficar vazio, o botão de e-mail não aparece. */
+  /* 2) E-MAIL — destino que recebe o diagnóstico AUTOMATICAMENTE quando o visitante clica em "Solicitar contato".
+        destino: e-mail da equipe (ex.: "comercial@movsegura.com.br"). Vazio = nenhum e-mail é enviado.
+        O envio usa o FormSubmit (gratuito, sem servidor). No PRIMEIRO envio, o FormSubmit manda um e-mail
+        de ativação para o destino — clique em "Activate Form" uma única vez; depois disso tudo é automático.
+        Dica: após ativar, você pode trocar o e-mail pelo código aleatório que o FormSubmit envia (esconde o e-mail no código-fonte).
+        autoResposta: mensagem de confirmação enviada automaticamente ao e-mail do visitante. Vazio = não envia. */
   email:{
-    destino:"",
-    assunto:"Novo diagnóstico — MovSegura"
+    destino:"cvs_ps@hotmail.com",
+    assunto:"Novo diagnóstico — MovSegura",
+    mostrarErroTecnico:true,       /* true = mostra na tela o motivo de falha do envio (útil para testar). Depois que funcionar, troque para false. */
+    autoResposta:"Olá! Recebemos seu diagnóstico MovSegura e nossa equipe entrará em contato em breve pelo telefone/WhatsApp ou e-mail informado para apresentar a plataforma. Obrigado pelo interesse!"
   },
 
   /* 3) ENVIO 100% AUTOMÁTICO (opcional) — sem clique extra do visitante.
-        Cole aqui um endpoint HTTPS que receba JSON (n8n, Make, Zapier, Formspree,
-        FormSubmit...). Exemplo FormSubmit (envia e-mail sozinho):
-        "https://formsubmit.co/ajax/seu-email@empresa.com.br" */
+        Só é necessário se quiser usar OUTRO canal (n8n, Make, Zapier, Formspree, CRM...).
+        Vazio + e-mail de destino preenchido no item 2 = envio automático por e-mail via FormSubmit.
+        Preenchido = este endpoint tem prioridade sobre o item 2. */
   envioAutomatico:{ endpoint:"" },
 
   /* 3b) MÉTRICAS (opcional) — preencha para medir cliques no WhatsApp, etapas do diagnóstico e envios.
@@ -1237,6 +1224,14 @@ window.MOVSEGURA_CONFIG={
 
   /* 3c) PRIVACIDADE — URL da sua política de privacidade. Vazio = abre o resumo que já está na página. */
   privacidade:{ url:"privacidade.html" },
+
+  /* 3d) DOWNLOAD DO PDF — COLE ABAIXO O LINK DIRETO (RAW) DO PDF NO GITHUB.
+     Exemplo: https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/Downloadpdf.pdf
+     link: URL direta do arquivo PDF. nomeArquivo: nome usado no download. */
+  Downloadpdf:{
+    link:"https://raw.githubusercontent.com/logistechinsights/Movsegura/main/portifolio_movsegura.pdf",
+    nomeArquivo:"Portfolio-MovSegura.pdf"
+  },
 
   /* 4) IMAGENS POR LINK — cole a URL (https://...) de cada imagem.
         Vazio = usa a imagem que já está embutida na página.
@@ -1275,7 +1270,10 @@ window.MOVSEGURA_PHOTOS=window.MOVSEGURA_CONFIG.imagens.carrossel;
   const hero=heroPhoto.closest('.hero');if(hero)hero.classList.add('has-photo');
  }
 })();
-if(window.MOVSEGURA_CONFIG.envioAutomatico.endpoint)window.MOVSEGURA_CRM_ENDPOINT=window.MOVSEGURA_CONFIG.envioAutomatico.endpoint;
+(function(){const C=window.MOVSEGURA_CONFIG,ep=String((C.envioAutomatico&&C.envioAutomatico.endpoint)||'').trim(),dest=String((C.email&&C.email.destino)||'').trim();
+ if(ep)window.MOVSEGURA_CRM_ENDPOINT=ep;
+ else if(dest&&(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dest)||/^[a-f0-9]{20,}$/i.test(dest)))window.MOVSEGURA_CRM_ENDPOINT='https://formsubmit.co/ajax/'+encodeURIComponent(dest);
+})();
 /* métricas, eventos e consentimento de cookies */
 (function(){const A=window.MOVSEGURA_CONFIG.analytics||{};window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 let ga=false;
@@ -1757,6 +1755,24 @@ const ICO_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.38
 const ICO_MAIL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 let lead=null;
 function resumo(wa){const l=lead||{},b=t=>wa?'*'+t+'*':t;return [b('Diagnóstico MovSegura'),'',b('Segmento:')+' '+l.segmento,'',b('Desafios prioritários:'),...(l.desafios||[]).map(x=>'• '+x),'',b('Soluções indicadas:'),...(l.solucoes||[]).map(x=>'• '+x),'',b('Telefone/WhatsApp:')+' '+l.telefone,b('E-mail:')+' '+l.email,'','Gostaria de agendar uma demonstração da MovSegura.'].join('\n')}
+/* Monta o corpo enviado. FormSubmit recebe campos "planos" com nomes legíveis (viram a tabela do e-mail). */
+function payloadEnvio(p,url){
+ if(!/(^|\.)formsubmit\.co$/i.test(url.hostname))return p;
+ const auto=String((C.email&&C.email.autoResposta)||'').trim();
+ const o={'Segmento':p.segmento,'Desafios prioritários':(p.desafios||[]).join(' | '),'Soluções indicadas':(p.solucoes||[]).join(' | '),'Telefone/WhatsApp':p.telefone,'email':p.email,'Consentimento LGPD':p.consentimento?'Sim':'Não','Data/hora':new Date(p.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}),'Página de origem':p.origem};
+ const utm=Object.entries(p.utm||{}).map(([k,v])=>k+'='+v).join(' | ');if(utm)o['UTM']=utm;
+ o._subject=p._subject;o._replyto=p.email;o._template='table';o._captcha='false';
+ if(auto)o._autoresponse=auto;
+ return o;
+}
+/* Traduz o motivo da falha para algo acionável. */
+function motivoFalha(err){const m=String(err&&err.message||err||'');
+ if(location.protocol==='file:')return 'A página foi aberta como arquivo local (file://). O envio automático só funciona com o site publicado (https).';
+ if(/activat/i.test(m))return 'O formulário do FormSubmit ainda não foi ativado. Procure na caixa de entrada e no lixo eletrônico/spam de '+MAIL+' o e-mail "Action Required: Activate FormSubmit" e clique em "Activate Form". Depois disso, faça um novo teste.';
+ if(/web server|HTML files/i.test(m))return 'O FormSubmit exige que a página esteja publicada em um site (https), não aberta como arquivo.';
+ if(err&&err.name==='AbortError')return 'O FormSubmit demorou mais de 15 segundos para responder.';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'O navegador não conseguiu falar com o FormSubmit (bloqueador de anúncios/extensão, rede da empresa ou domínio bloqueado). Teste em uma aba anônima sem extensões.';
+ return m||'Erro desconhecido.';}
 const waLink=()=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(resumo(true));
 const mailLink=()=>'mailto:'+MAIL+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(resumo(false));
 let moduleIntent='';let step=0,state={segment:'',pains:[]};
@@ -1766,12 +1782,39 @@ function show(){track('diagnostico_etapa',{etapa:step+1,segmento:state.segment})
  if(step===0){content.innerHTML='<h3>Em qual ramo você atua?</h3><p class="hint">Escolha a opção que mais se aproxima da sua rotina. Não precisamos de dados pessoais para apresentar suas soluções.</p><div class="choices">'+Object.keys(profiles).filter(x=>!moduleIntent||profiles[x].some(p=>p[0]===moduleIntent)).map(x=>`<label class="choice"><input type="radio" name="segment" value="${x}" ${state.segment===x?'checked':''}>${x}</label>`).join('')+'</div>';}
  if(step===1){content.innerHTML=`<h3>Quais desafios mais impactam sua rotina?</h3><p class="hint">${state.segment} · Marque até 3 prioridades.</p><div class="choices pain-choices">`+profiles[state.segment].map(([k,v])=>`<label class="choice"><input type="checkbox" value="${k}" ${state.pains.includes(k)?'checked':''}>${v}</label>`).join('')+'</div><p class="hint" id="painCount" aria-live="polite"></p>';const boxes=[...content.querySelectorAll('input')];function limit(){let n=boxes.filter(x=>x.checked).length;boxes.forEach(x=>x.disabled=n>=3&&!x.checked);document.querySelector('#painCount').textContent=n+' de 3 prioridades selecionadas';}boxes.forEach(x=>x.onchange=limit);limit();}
  if(step===2){content.innerHTML='<h3>Veja como a MovSegura pode ajudar sua operação</h3><p class="hint">'+state.segment+' · Recomendações baseadas somente nas prioridades que você marcou.</p>'+state.pains.map(k=>{let label=profiles[state.segment].find(x=>x[0]===k)[1];return `<div class="recommendation"><small class="problem-label">SEU DESAFIO</small><p>${label}</p><small class="problem-label solution-label">A SOLUÇÃO MOVSEGURA</small><strong>${pains[k][1]}</strong><p>${pains[k][2]}</p><p class="example">${examples[k]}</p></div>`}).join('')+'<p class="hint">A disponibilidade dos recursos pode ser confirmada em uma demonstração. Gostou das soluções? Conheça a plataforma em uma apresentação direcionada às necessidades do seu negócio.</p><button type="button" class="btn btn-light" id="restartDiag">Refazer diagnóstico</button> <button type="button" class="btn btn-light" id="finishWithoutContact">Encerrar sem contato</button>';document.querySelector('#finishWithoutContact').onclick=()=>dlg.close();document.querySelector('#restartDiag').onclick=()=>{moduleIntent='';step=0;state={segment:'',pains:[]};show()};}
- if(step===3){content.innerHTML=`<h3>Vamos apresentar a MovSegura para você?</h3><p class="hint">Nossa equipe poderá explicar como as soluções selecionadas se aplicam à sua rotina operacional.</p><div class="recommendation"><strong>${state.segment}</strong><p>${state.pains.map(k=>pains[k][1]).join(' · ')}</p></div><form id="finalContact"><input type="text" id="leadWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0"><div class="field"><label for="leadPhone">Telefone / WhatsApp</label><input id="leadPhone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div><div class="field" style="margin-top:12px"><label for="leadEmail">E-mail</label><input id="leadEmail" type="email" autocomplete="email" placeholder="voce@empresa.com.br" required></div><label class="choice" style="margin-top:16px"><input id="leadConsent" type="checkbox" required> Autorizo o contato da equipe MovSegura por telefone, WhatsApp ou e-mail para apresentação da plataforma. <a href="#privacidade" class="priv-link">Política de privacidade</a>.</label><p class="hint">Seus dados serão utilizados para o contato comercial solicitado. ${window.MOVSEGURA_CRM_ENDPOINT?"Os dados serão encaminhados à equipe pelo canal de atendimento configurado.":"Ao solicitar contato, abriremos o WhatsApp com o resumo do seu diagnóstico pronto para enviar à equipe."}</p></form><button type="button" class="btn btn-light" id="skipContact">Encerrar sem contato</button>`;document.querySelector('#skipContact').onclick=()=>dlg.close();document.querySelector('#finalContact').onsubmit=e=>{e.preventDefault();next.click()};const ph=document.querySelector('#leadPhone');ph.inputMode='tel';ph.addEventListener('input',()=>{const d=ph.value.replace(/\D/g,'').slice(0,11);ph.value=d.length>10?d.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):d.length>6?d.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3'):d.length>2?d.replace(/(\d{2})(\d*)/,'($1) $2'):d});}
- if(step===4){content.innerHTML='<h3>Obrigado pelo seu interesse na MovSegura!</h3><p>'+(lead&&lead.enviado?'Sua solicitação já foi encaminhada à equipe. ':'Seu diagnóstico está pronto. ')+'Abrimos o WhatsApp com o resumo pronto para enviar. Se ele não abriu, toque abaixo:</p><div class="send-actions"><a class="btn btn-wa" id="sendWa" href="'+esc(waLink())+'" target="_blank" rel="noopener">'+ICO_WA+'Enviar por WhatsApp</a>'+(MAIL?'<a class="btn btn-mail" id="sendMail" href="'+esc(mailLink())+'">'+ICO_MAIL+'Enviar por e-mail</a>':'')+'</div><div class="recommendation"><strong>Resumo do diagnóstico</strong><p style="white-space:pre-line">'+esc(resumo(false))+'</p></div>';}
+ if(step===3){content.innerHTML=`<h3>Vamos apresentar a MovSegura para você?</h3><p class="hint">Nossa equipe poderá explicar como as soluções selecionadas se aplicam à sua rotina operacional.</p><div class="recommendation"><strong>${state.segment}</strong><p>${state.pains.map(k=>pains[k][1]).join(' · ')}</p></div><form id="finalContact"><input type="text" id="leadWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0"><div class="field"><label for="leadPhone">Telefone / WhatsApp</label><input id="leadPhone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div><div class="field" style="margin-top:12px"><label for="leadEmail">E-mail</label><input id="leadEmail" type="email" autocomplete="email" placeholder="voce@empresa.com.br" required></div><label class="choice" style="margin-top:16px"><input id="leadConsent" type="checkbox" required> Autorizo o contato da equipe MovSegura por telefone, WhatsApp ou e-mail para apresentação da plataforma. <a href="#privacidade" class="priv-link">Política de privacidade</a>.</label><p class="hint">Seus dados serão utilizados para o contato comercial solicitado. ${window.MOVSEGURA_CRM_ENDPOINT?"Ao solicitar contato, seu diagnóstico será enviado automaticamente por e-mail à nossa equipe e, em seguida, abriremos o WhatsApp com o resumo.":"Ao solicitar contato, abriremos o WhatsApp com o resumo do seu diagnóstico pronto para enviar à equipe."}</p></form><button type="button" class="btn btn-light" id="skipContact">Encerrar sem contato</button>`;document.querySelector('#skipContact').onclick=()=>dlg.close();document.querySelector('#finalContact').onsubmit=e=>{e.preventDefault();next.click()};const ph=document.querySelector('#leadPhone');ph.inputMode='tel';ph.addEventListener('input',()=>{const d=ph.value.replace(/\D/g,'').slice(0,11);ph.value=d.length>10?d.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):d.length>6?d.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3'):d.length>2?d.replace(/(\d{2})(\d*)/,'($1) $2'):d});}
+ if(step===4){const ok=lead&&lead.enviado,auto=String((C.email&&C.email.autoResposta)||'').trim();content.innerHTML='<h3>Obrigado pelo seu interesse na MovSegura!</h3><p>'+(ok?'Seu diagnóstico foi enviado automaticamente à nossa equipe'+(auto?' e uma confirmação foi enviada para o seu e-mail':'')+'. ':lead&&lead.falhaEnvio?'Não conseguimos enviar seu diagnóstico automaticamente agora. Por favor, envie pelos botões abaixo. '+((C.email&&C.email.mostrarErroTecnico!==false&&lead.erroEnvio)?'</p><p class="hint" style="border-left:3px solid #c0392b;padding-left:10px"><strong>Motivo técnico:</strong> '+esc(lead.erroEnvio)+'</p><p>':''):'Seu diagnóstico está pronto. ')+'Abrimos o WhatsApp com o resumo pronto para enviar. Se ele não abriu, toque abaixo:</p><div class="send-actions"><a class="btn btn-wa" id="sendWa" href="'+esc(waLink())+'" target="_blank" rel="noopener">'+ICO_WA+'Enviar por WhatsApp</a>'+(MAIL&&!ok?'<a class="btn btn-mail" id="sendMail" href="'+esc(mailLink())+'">'+ICO_MAIL+'Enviar por e-mail</a>':'')+'</div><div class="recommendation"><strong>Resumo do diagnóstico</strong><p style="white-space:pre-line">'+esc(resumo(false))+'</p></div>';}
  content.scrollTop=0;dlg.scrollTop=0;
 }
+async function baixarPdfApresentacao(){
+ const cfg=window.MOVSEGURA_CONFIG&&window.MOVSEGURA_CONFIG.Downloadpdf;
+  let link=cfg&&String(cfg.link||'').trim();
+  /* Aceita também o link normal do GitHub (.../blob/...) e converte para o arquivo bruto (raw). */
+  if(link){const m=link.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/(?:blob|raw)\/(.+?)(?:\?.*)?$/i);if(m)link='https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];}
+ if(!link||link==='COLE_AQUI_O_LINK_RAW_DO_PDF_NO_GITHUB')return false;
+ try{
+  const url=new URL(link,location.href);
+  if(!/^https?:$/.test(url.protocol))throw new Error('Link do PDF inválido');
+  const response=await fetch(url.href,{mode:'cors'});
+  if(!response.ok)throw new Error('Não foi possível baixar o PDF');
+  const blob=await response.blob();
+  const blobUrl=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const pdfBlob=blob.type==='application/pdf'?blob:new Blob([blob],{type:'application/pdf'});const blobUrl2=URL.createObjectURL(pdfBlob);URL.revokeObjectURL(blobUrl);
+   a.href=blobUrl2;a.download=(cfg.nomeArquivo||'Portfolio-MovSegura.pdf');
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(blobUrl2),4000);
+  track('pdf_apresentacao_baixado',{arquivo:a.download});
+  return true;
+ }catch(error){
+  const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();
+  return false;
+ }
+}
 function capture(){if(step===0){let v=content.querySelector('input:checked')?.value;if(!v)return false;if(v!==state.segment)state.pains=moduleIntent?[moduleIntent]:[];state.segment=v;}if(step===1){state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);return state.pains.length>0;}return true;}
-next.onclick=async()=>{if(step===4){dlg.close();return}if(step===3){const f=document.querySelector('#finalContact');const phone=document.querySelector('#leadPhone');const digits=phone.value.replace(/\D/g,'');phone.setCustomValidity(digits.length>=10&&digits.length<=13?'':'Informe um telefone válido com DDD.');if(!f.reportValidity())return;if(document.querySelector('#leadWeb').value){dlg.close();return}const payload={telefone:phone.value,email:document.querySelector('#leadEmail').value,segmento:state.segment,desafios:state.pains.map(k=>profiles[state.segment].find(x=>x[0]===k)[1]),solucoes:state.pains.map(k=>pains[k][1]),consentimento:true};lead=payload;payload.resumo=resumo(false);payload._subject=SUBJ;try{window.open(waLink(),'_blank')}catch(_){}payload.origem=location.href.split('#')[0];payload.utm=Object.fromEntries(new URLSearchParams(location.search));payload.data=new Date().toISOString();track('lead_enviado',{segmento:state.segment});/* Configuração de publicação: atribuir um endpoint HTTPS autorizado em window.MOVSEGURA_CRM_ENDPOINT. Sem endpoint, não há envio nem armazenamento. */const endpoint=window.MOVSEGURA_CRM_ENDPOINT; if(endpoint){try{const url=new URL(endpoint);if(url.protocol!=='https:')throw new Error('Endpoint inválido');next.disabled=true;const response=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});if(!response.ok)throw new Error('Falha no envio');lead.enviado=true;step=4;show(); }catch(err){lead.enviado=false;step=4;show();}finally{next.disabled=false;}return;}step=4;show();return}if(!capture()){if(!content.querySelector('.error'))content.insertAdjacentHTML('beforeend','<p class="error" role="alert">Marque pelo menos uma opção para continuar.</p>');return}step++;show()};back.onclick=()=>{if(step===1)state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);step--;show()};document.querySelector('#closeDiag').onclick=()=>dlg.close();
+next.onclick=async()=>{if(step===4){dlg.close();return}if(step===3){const f=document.querySelector('#finalContact');const phone=document.querySelector('#leadPhone');const digits=phone.value.replace(/\D/g,'');phone.setCustomValidity(digits.length>=10&&digits.length<=13?'':'Informe um telefone válido com DDD.');if(!f.reportValidity())return;if(document.querySelector('#leadWeb').value){dlg.close();return}const payload={telefone:phone.value,email:document.querySelector('#leadEmail').value,segmento:state.segment,desafios:state.pains.map(k=>profiles[state.segment].find(x=>x[0]===k)[1]),solucoes:state.pains.map(k=>pains[k][1]),consentimento:true};lead=payload;payload.resumo=resumo(false);payload._subject=SUBJ;let waWin=null;try{waWin=window.open('','_blank');if(waWin){waWin.document.title='MovSegura';waWin.document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:24px;color:#0a1c38">Enviando seu diagnóstico à equipe MovSegura… em seguida o WhatsApp será aberto.</p>';}}catch(_){waWin=null}
+const abrirWa=()=>{const l=waLink();try{if(waWin&&!waWin.closed){waWin.location.href=l;return}}catch(_){}try{if(!window.open(l,'_blank'))throw 0}catch(_){}};payload.origem=location.href.split('#')[0];payload.utm=Object.fromEntries(new URLSearchParams(location.search));payload.data=new Date().toISOString();track('lead_enviado',{segmento:state.segment});/* Configuração de publicação: atribuir um endpoint HTTPS autorizado em window.MOVSEGURA_CRM_ENDPOINT. Sem endpoint, não há envio nem armazenamento. */const endpoint=window.MOVSEGURA_CRM_ENDPOINT; if(endpoint&&location.protocol==='file:')console.warn('[MovSegura] O FormSubmit não funciona com a página aberta como arquivo local. Publique o site e teste pelo endereço https.');if(!endpoint)console.warn('[MovSegura] E-mail automático desativado: preencha MOVSEGURA_CONFIG.email.destino.');if(endpoint){try{const url=new URL(endpoint);if(url.protocol!=='https:')throw new Error('Endpoint inválido');next.disabled=true;const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),15000);next.textContent='Enviando...';const isFS=/(^|\.)formsubmit\.co$/i.test(url.hostname),corpo=payloadEnvio(payload,url);const response=await fetch(url.href,isFS?{method:'POST',headers:{'Accept':'application/json'},body:new URLSearchParams(corpo),signal:ctl.signal}:{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal});clearTimeout(tmo);const ret=await response.json().catch(()=>({}));console.info('[MovSegura] Resposta do envio de e-mail:',response.status,ret);if(!response.ok)throw new Error(ret.message||'Falha no envio');if(ret&&(ret.success===false||ret.success==='false'))throw new Error(ret.message||'Falha no envio');track('lead_email_enviado',{segmento:state.segment});lead.enviado=true;step=4;show(); }catch(err){console.error('[MovSegura] E-mail automático não enviado:',err&&err.message||err);lead.enviado=false;lead.falhaEnvio=true;lead.erroEnvio=motivoFalha(err);track('lead_email_falhou',{segmento:state.segment});step=4;show();}finally{next.disabled=false;abrirWa();baixarPdfApresentacao();}return;}step=4;show();abrirWa();baixarPdfApresentacao();return}if(!capture()){if(!content.querySelector('.error'))content.insertAdjacentHTML('beforeend','<p class="error" role="alert">Marque pelo menos uma opção para continuar.</p>');return}step++;show()};back.onclick=()=>{if(step===1)state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);step--;show()};document.querySelector('#closeDiag').onclick=()=>dlg.close();
 let lastFocus=null;dlg.addEventListener('close',()=>{track('diagnostico_fechado',{etapa:step+1});lastFocus&&lastFocus.focus&&lastFocus.focus()});function openDiag(e){e.preventDefault();lastFocus=document.activeElement;moduleIntent=e.currentTarget.dataset.pain||'';const chosen=e.currentTarget.dataset.segment||'';step=chosen?1:0;state={segment:chosen,pains:[]};show();if(!dlg.open)dlg.showModal()}
 // Links compartilhados com ?segmento=... abrem o diagnóstico diretamente na etapa 2.
 const normalizeSlug=value=>(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -2183,17 +2226,15 @@ if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>{document
 
 <script id="movsegura-about-story-image">
 (function(){
-  const image=document.getElementById('aboutStoryImage');
-  const config=window.MOVSEGURA_CONFIG && window.MOVSEGURA_CONFIG.imagens;
-  if(!image || !config) return;
-  const source=(config.case && String(config.case).trim()) || config.hero;
-  if(source) image.src=source;
-  image.addEventListener('error',function(){
-    if(config.hero && image.src!==config.hero) image.src=config.hero;
-    else image.closest('.about-intro-image')?.remove();
-  },{once:true});
+ const image=document.getElementById('aboutStoryImage');
+ const config=window.MOVSEGURA_CONFIG&&window.MOVSEGURA_CONFIG.imagens;
+ if(!image||!config)return;
+ const source=(config.case&&String(config.case).trim())||config.hero;
+ if(source)image.src=source;
+ image.addEventListener('error',function(){if(config.hero&&image.src!==config.hero)image.src=config.hero;else image.closest('.about-intro-image')?.remove()},{once:true});
 })();
 </script>
 
 </body>
 </html>
+

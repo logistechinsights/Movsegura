@@ -1865,10 +1865,10 @@ window.MOVSEGURA_CONFIG={
 
   /* 2) E-MAIL — destino que recebe o diagnóstico AUTOMATICAMENTE quando o visitante clica em "Solicitar contato".
         destino: e-mail da equipe (ex.: "comercial@movsegura.com.br"). Vazio = nenhum e-mail é enviado.
-        O envio usa o FormSubmit (gratuito, sem servidor). No PRIMEIRO envio, o FormSubmit manda um e-mail
-        de ativação para o destino — clique em "Activate Form" uma única vez; depois disso tudo é automático.
-        Dica: após ativar, você pode trocar o e-mail pelo código aleatório que o FormSubmit envia (esconde o e-mail no código-fonte).
-        autoResposta: mensagem de confirmação enviada automaticamente ao e-mail do visitante. Vazio = não envia. */
+        O envio usa o Web3Forms (gratuito, sem servidor, sem cadastro). A chave de acesso está no item 3
+        (envioAutomatico.accessKey) e foi gerada em web3forms.com — é ela que define o e-mail que recebe.
+        Não há e-mail de ativação para clicar.
+        autoResposta: só funciona com FormSubmit; com Web3Forms o visitante não recebe confirmação automática. Vazio = não envia. */
   email:{
     destino:"jailson@innovaship.com.br",
     assunto:"Novo diagnóstico — MovSegura",
@@ -1879,8 +1879,8 @@ window.MOVSEGURA_CONFIG={
   /* 3) ENVIO 100% AUTOMÁTICO (opcional) — sem clique extra do visitante.
         Só é necessário se quiser usar OUTRO canal (n8n, Make, Zapier, Formspree, CRM...).
         Vazio + e-mail de destino preenchido no item 2 = envio automático por e-mail via FormSubmit.
-        Preenchido = este endpoint tem prioridade sobre o item 2. */
-  envioAutomatico:{ endpoint:"" },
+        Preenchido = este endpoint tem prioridade sobre o item 2. Hoje: Web3Forms (veja accessKey abaixo). */
+  envioAutomatico:{ endpoint:"https://api.web3forms.com/submit", accessKey:"84516e80-924a-46c5-94e0-d145e27c824d" },
 
   /* 3b) MÉTRICAS (opcional) — preencha para medir cliques no WhatsApp, etapas do diagnóstico e envios.
          ga4: ID do Google Analytics 4 (ex.: "G-XXXXXXXXXX"). Ao preencher, a página mostra um aviso de cookies
@@ -2307,8 +2307,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    </div>
    <div class="ms-contact-card">
     <h2>Agende uma apresentação</h2><p>Preencha os dados e a equipe entrará em contato para entender sua operação.</p>
-    <form class="ms-contact-form" id="ms-contact-form" action="https://formsubmit.co/comercial@movsegura.com.br" method="POST">
-     <input type="hidden" name="_subject" value="Novo contato pelo site MovSegura"><input type="hidden" name="_captcha" value="false">
+    <form class="ms-contact-form" id="ms-contact-form" action="https://api.web3forms.com/submit" method="POST">
+     <input type="hidden" name="access_key" value="84516e80-924a-46c5-94e0-d145e27c824d"><input type="hidden" name="subject" value="Novo contato pelo site MovSegura">
      <div class="ms-contact-field"><label for="mc-name">Nome*</label><input id="mc-name" name="nome" placeholder="Nome*" autocomplete="name" required></div>
      <div class="ms-contact-field"><label for="mc-company">Empresa*</label><input id="mc-company" name="empresa" placeholder="Empresa*" autocomplete="organization" required></div>
      <div class="ms-contact-field"><label for="mc-email">E-mail corporativo*</label><input id="mc-email" type="email" name="email" placeholder="E-mail corporativo*" autocomplete="email" required></div>
@@ -2509,9 +2509,9 @@ const ICO_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.38
 const ICO_MAIL='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 let lead=null;
 function resumo(wa){const l=lead||{},b=t=>wa?'*'+t+'*':t;return [b('Diagnóstico MovSegura'),'',b('Segmento:')+' '+l.segmento,'',b('Desafios prioritários:'),...(l.desafios||[]).map(x=>'• '+x),'',b('Soluções indicadas:'),...(l.solucoes||[]).map(x=>'• '+x),'',b('Telefone/WhatsApp:')+' '+l.telefone,b('E-mail:')+' '+l.email,'','Gostaria de agendar uma demonstração da MovSegura.'].join('\n')}
-/* Monta o corpo enviado. FormSubmit recebe campos "planos" com nomes legíveis (viram a tabela do e-mail). */
+/* Monta o corpo enviado. FormSubmit recebe campos "planos" com nomes legíveis (viram a tabela do e-mail). Web3Forms recebe a chave em access_key e o assunto em subject. */
 function payloadEnvio(p,url){
- if(!/(^|\.)formsubmit\.co$/i.test(url.hostname))return p;
+ if(!/(^|\.)formsubmit\.co$/i.test(url.hostname)){const k=String((C.envioAutomatico&&C.envioAutomatico.accessKey)||'').trim(),o=Object.assign({},p);if(k)o.access_key=k;if(p._subject){o.subject=p._subject;delete o._subject;}return o;}
  const auto=String((C.email&&C.email.autoResposta)||'').trim();
  const o={'Segmento':p.segmento,'Desafios prioritários':(p.desafios||[]).join(' | '),'Soluções indicadas':(p.solucoes||[]).join(' | '),'Telefone/WhatsApp':p.telefone,'email':p.email,'Consentimento LGPD':p.consentimento?'Sim':'Não','Data/hora':new Date(p.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}),'Página de origem':p.origem};
  const utm=Object.entries(p.utm||{}).map(([k,v])=>k+'='+v).join(' | ');if(utm)o['UTM']=utm;
@@ -2523,9 +2523,9 @@ function payloadEnvio(p,url){
 function motivoFalha(err){const m=String(err&&err.message||err||'');
  if(location.protocol==='file:')return 'A página foi aberta como arquivo local (file://). O envio automático só funciona com o site publicado (https).';
  if(/activat/i.test(m))return 'O formulário do FormSubmit ainda não foi ativado. Procure na caixa de entrada e no lixo eletrônico/spam de '+MAIL+' o e-mail "Action Required: Activate FormSubmit" e clique em "Activate Form". Depois disso, faça um novo teste.';
- if(/web server|HTML files/i.test(m))return 'O FormSubmit exige que a página esteja publicada em um site (https), não aberta como arquivo.';
- if(err&&err.name==='AbortError')return 'O FormSubmit demorou mais de 15 segundos para responder.';
- if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'O navegador não conseguiu falar com o FormSubmit (bloqueador de anúncios/extensão, rede da empresa ou domínio bloqueado). Teste em uma aba anônima sem extensões.';
+ if(/web server|HTML files/i.test(m))return 'O Web3Forms exige que a página esteja publicada em um site (https), não aberta como arquivo.';
+ if(err&&err.name==='AbortError')return 'O Web3Forms demorou mais de 15 segundos para responder.';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'O navegador não conseguiu falar com o Web3Forms (bloqueador de anúncios/extensão, rede da empresa ou domínio bloqueado). Teste em uma aba anônima sem extensões.';
  return m||'Erro desconhecido.';}
 const waLink=()=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(resumo(true));
 const mailLink=()=>'mailto:'+MAIL+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(resumo(false));
@@ -2568,7 +2568,7 @@ async function baixarPdfApresentacao(){
 }
 function capture(){if(step===0){let v=content.querySelector('input:checked')?.value;if(!v)return false;if(v!==state.segment)state.pains=moduleIntent?[moduleIntent]:[];state.segment=v;}if(step===1){state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);return state.pains.length>0;}return true;}
 next.onclick=async()=>{if(step===4){dlg.close();return}if(step===3){const f=document.querySelector('#finalContact');const phone=document.querySelector('#leadPhone');const digits=phone.value.replace(/\D/g,'');phone.setCustomValidity(digits.length>=10&&digits.length<=13?'':'Informe um telefone válido com DDD.');if(!f.reportValidity())return;if(document.querySelector('#leadWeb').value){dlg.close();return}const payload={telefone:phone.value,email:document.querySelector('#leadEmail').value,segmento:state.segment,desafios:state.pains.map(k=>profiles[state.segment].find(x=>x[0]===k)[1]),solucoes:state.pains.map(k=>pains[k][1]),consentimento:true};lead=payload;payload.resumo=resumo(false);payload._subject=SUBJ;let waWin=null;try{waWin=window.open('','_blank');if(waWin){waWin.document.title='MovSegura';waWin.document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:24px;color:#0a1c38">Enviando seu diagnóstico à equipe MovSegura… em seguida o WhatsApp será aberto.</p>';}}catch(_){waWin=null}
-const abrirWa=()=>{const l=waLink();try{if(waWin&&!waWin.closed){waWin.location.href=l;return}}catch(_){}try{if(!window.open(l,'_blank'))throw 0}catch(_){}};payload.origem=location.href.split('#')[0];payload.utm=Object.fromEntries(new URLSearchParams(location.search));payload.data=new Date().toISOString();track('lead_enviado',{segmento:state.segment});/* Configuração de publicação: atribuir um endpoint HTTPS autorizado em window.MOVSEGURA_CRM_ENDPOINT. Sem endpoint, não há envio nem armazenamento. */const endpoint=window.MOVSEGURA_CRM_ENDPOINT; if(endpoint&&location.protocol==='file:')console.warn('[MovSegura] O FormSubmit não funciona com a página aberta como arquivo local. Publique o site e teste pelo endereço https.');if(!endpoint)console.warn('[MovSegura] E-mail automático desativado: preencha MOVSEGURA_CONFIG.email.destino.');if(endpoint){try{const url=new URL(endpoint);if(url.protocol!=='https:')throw new Error('Endpoint inválido');next.disabled=true;const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),15000);next.textContent='Enviando...';const isFS=/(^|\.)formsubmit\.co$/i.test(url.hostname),corpo=payloadEnvio(payload,url);const response=await fetch(url.href,isFS?{method:'POST',headers:{'Accept':'application/json'},body:new URLSearchParams(corpo),signal:ctl.signal}:{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal});clearTimeout(tmo);const ret=await response.json().catch(()=>({}));console.info('[MovSegura] Resposta do envio de e-mail:',response.status,ret);if(!response.ok)throw new Error(ret.message||'Falha no envio');if(ret&&(ret.success===false||ret.success==='false'))throw new Error(ret.message||'Falha no envio');track('lead_email_enviado',{segmento:state.segment});lead.enviado=true;step=4;show(); }catch(err){console.error('[MovSegura] E-mail automático não enviado:',err&&err.message||err);lead.enviado=false;lead.falhaEnvio=true;lead.erroEnvio=motivoFalha(err);track('lead_email_falhou',{segmento:state.segment});step=4;show();}finally{next.disabled=false;abrirWa();baixarPdfApresentacao();}return;}step=4;show();abrirWa();baixarPdfApresentacao();return}if(!capture()){if(!content.querySelector('.error'))content.insertAdjacentHTML('beforeend','<p class="error" role="alert">Marque pelo menos uma opção para continuar.</p>');return}step++;show()};back.onclick=()=>{if(step===1)state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);step--;show()};document.querySelector('#closeDiag').onclick=()=>dlg.close();
+const abrirWa=()=>{const l=waLink();try{if(waWin&&!waWin.closed){waWin.location.href=l;return}}catch(_){}try{if(!window.open(l,'_blank'))throw 0}catch(_){}};payload.origem=location.href.split('#')[0];payload.utm=Object.fromEntries(new URLSearchParams(location.search));payload.data=new Date().toISOString();track('lead_enviado',{segmento:state.segment});/* Configuração de publicação: atribuir um endpoint HTTPS autorizado em window.MOVSEGURA_CRM_ENDPOINT. Sem endpoint, não há envio nem armazenamento. */const endpoint=window.MOVSEGURA_CRM_ENDPOINT; if(endpoint&&location.protocol==='file:')console.warn('[MovSegura] O Web3Forms não funciona com a página aberta como arquivo local. Publique o site e teste pelo endereço https.');if(!endpoint)console.warn('[MovSegura] E-mail automático desativado: preencha MOVSEGURA_CONFIG.email.destino.');if(endpoint){try{const url=new URL(endpoint);if(url.protocol!=='https:')throw new Error('Endpoint inválido');next.disabled=true;const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),15000);next.textContent='Enviando...';const isFS=/(^|\.)formsubmit\.co$/i.test(url.hostname),corpo=payloadEnvio(payload,url);const response=await fetch(url.href,isFS?{method:'POST',headers:{'Accept':'application/json'},body:new URLSearchParams(corpo),signal:ctl.signal}:{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal});clearTimeout(tmo);const ret=await response.json().catch(()=>({}));console.info('[MovSegura] Resposta do envio de e-mail:',response.status,ret);if(!response.ok)throw new Error(ret.message||'Falha no envio');if(ret&&(ret.success===false||ret.success==='false'))throw new Error(ret.message||'Falha no envio');track('lead_email_enviado',{segmento:state.segment});lead.enviado=true;step=4;show(); }catch(err){console.error('[MovSegura] E-mail automático não enviado:',err&&err.message||err);lead.enviado=false;lead.falhaEnvio=true;lead.erroEnvio=motivoFalha(err);track('lead_email_falhou',{segmento:state.segment});step=4;show();}finally{next.disabled=false;abrirWa();baixarPdfApresentacao();}return;}step=4;show();abrirWa();baixarPdfApresentacao();return}if(!capture()){if(!content.querySelector('.error'))content.insertAdjacentHTML('beforeend','<p class="error" role="alert">Marque pelo menos uma opção para continuar.</p>');return}step++;show()};back.onclick=()=>{if(step===1)state.pains=[...content.querySelectorAll('input:checked')].map(x=>x.value);step--;show()};document.querySelector('#closeDiag').onclick=()=>dlg.close();
 let lastFocus=null;dlg.addEventListener('close',()=>{track('diagnostico_fechado',{etapa:step+1});lastFocus&&lastFocus.focus&&lastFocus.focus()});function openDiag(e){e.preventDefault();lastFocus=document.activeElement;moduleIntent=e.currentTarget.dataset.pain||'';const chosen=e.currentTarget.dataset.segment||'';step=chosen?1:0;state={segment:chosen,pains:[]};show();if(!dlg.open)dlg.showModal()}
 // Links compartilhados com ?segmento=... abrem o diagnóstico diretamente na etapa 2.
 const normalizeSlug=value=>(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');

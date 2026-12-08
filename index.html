@@ -1789,6 +1789,10 @@ body.ms-inner-view .ms-page-back-wrap {
 .sobre-galeria .about-grid figure img{height:auto}
 }
 </style>
+<style id="movsegura-sobre-banner-ajuste">
+/* Sobre nós: o banner "Missão, visão e valores" (foto Sobre 6) cortava a cabeça das pessoas — a foto é 16:9 e o banner é bem mais largo que alto, então o object-fit:cover centralizado (50%) cortava o topo. Desce o enquadramento para 15% a partir do topo, mostrando as cabeças inteiras. Só este banner; a capa e a galeria não mudam. */
+.about-purpose>img{object-position:50% 15%}
+</style>
 <style id="movsegura-citacao-destaque">
 /* Sobre nós: a frase de destaque chama atenção — entra com o reveal do site, as palavras-chave ganham um marca-texto verde que varre da esquerda para a direita, e o quadro pulsa com um anel verde, brilho e fundo mais forte. As palavras pulsam sem parar, em onda, e a frase fica centralizada no centro da tela. */
 #sobre blockquote{position:relative;overflow:hidden;text-align:center;max-width:860px;margin:24px auto 0;padding:17px 20px;border-left:3px solid #16845d;border-radius:0 10px 10px 0;background:#eff8f4;color:#15523f;font-weight:700;font-size:16px;line-height:1.55;animation:citacaoPulso 2.6s ease-in-out infinite}

@@ -3032,6 +3032,7 @@ document.querySelector('#lead-form').onclick=openDiag;
 document.querySelectorAll('a[href="#lead-form"]').forEach(a=>a.onclick=openDiag);
 document.querySelectorAll('.segment-card').forEach(el=>{el.tabIndex=0;el.style.cursor='pointer';el.onclick=openDiag;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDiag(e);}};});
 document.querySelectorAll('[data-pain]').forEach(el=>{el.onclick=openDiag;});
+document.querySelectorAll('.faq-q').forEach(btn=>btn.onclick=()=>btn.parentElement.classList.toggle('active'));
 function motivoFalha(err){const m=String(err&&err.message||err||'');
  if(location.protocol==='file:')return 'A página foi aberta como arquivo local (file://). O envio automático só funciona com o site publicado (https).';
  if(/activat/i.test(m))return 'O formulário do FormSubmit ainda não foi ativado. Procure na caixa de entrada e no lixo eletrônico/spam de '+MAIL+' o e-mail "Action Required: Activate FormSubmit" e clique em "Activate Form". Depois disso, faça um novo teste.';
